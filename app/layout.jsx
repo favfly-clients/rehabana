@@ -38,6 +38,10 @@ import {
 
 const GTM_ID = "GTM-WH4QWRD6";
 
+// Load GTM only in production builds, so `next dev` on localhost no longer
+// sends sessions to GA4 (ClickUp 14zdwxwrjzp: 3 localhost sessions in Nov-26).
+const LOAD_GTM = process.env.NODE_ENV === "production";
+
 //  ==== define metadata ====
 export const metadata = {
   title: "Rehabana",
@@ -51,7 +55,7 @@ const RootLayout = async ({ children }) => {
 
   return (
     <html lang="en">
-      <GoogleTagManager gtmId={GTM_ID} />
+      {LOAD_GTM && <GoogleTagManager gtmId={GTM_ID} />}
       <body className={poppins.variable}>
         <StyledJsxRegistry>
           <SchemaMarkup
