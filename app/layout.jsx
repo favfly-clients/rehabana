@@ -23,6 +23,7 @@ import Footer from "@/components/layout/footer";
 import ContactModalPopup from "@/components/form/ContactModalPopup";
 import FormSubmitRedirect from "@/components/form/form-submit-redirect";
 import MobileContactBar from "@/components/layout/MobileContactBar";
+import WhatsAppFloat from "@/components/layout/WhatsAppFloat";
 import ContactClickTracking from "@/components/analytics/ContactClickTracking";
 
 import { createClient } from "@/prismicio";
@@ -71,6 +72,7 @@ const RootLayout = async ({ children }) => {
           {children}
           <Footer data={doc.data} />
           <MobileContactBar />
+          <WhatsAppFloat />
           <ContactClickTracking />
           <ContactModalPopup />
           <FormSubmitRedirect />
