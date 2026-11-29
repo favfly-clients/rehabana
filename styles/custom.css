@@ -2924,6 +2924,46 @@ a.cs_doctor_tile:hover img {
   }
 }
 
+/* ==== WhatsApp floating button (components/layout/WhatsAppFloat.jsx) ==== */
+/* Tablets and desktops only; phones use the WhatsApp button in the mobile
+   contact bar below. Sits under the open mobile menu and the contact modal. */
+.rc_whatsapp_float {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .rc_whatsapp_float {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 990;
+    width: 56px;
+    height: 56px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: #1f7a4d;
+    color: var(--white-color);
+    font-size: 30px;
+    box-shadow: 0 4px 14px rgba(0, 0, 27, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .rc_whatsapp_float:hover,
+  .rc_whatsapp_float:focus-visible {
+    color: var(--white-color);
+    transform: scale(1.06);
+    box-shadow: 0 6px 18px rgba(0, 0, 27, 0.3);
+  }
+}
+
+@media print {
+  .rc_whatsapp_float {
+    display: none !important;
+  }
+}
+
 /* ==== Mobile contact bar (components/layout/MobileContactBar.jsx) ==== */
 /* Phones only: a tap-to-call link must be visible without scrolling on every
    page (SEO audit CV5). Sits under the open mobile menu and the contact modal. */
