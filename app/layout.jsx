@@ -25,6 +25,7 @@ import FormSubmitRedirect from "@/components/form/form-submit-redirect";
 import MobileContactBar from "@/components/layout/MobileContactBar";
 import WhatsAppFloat from "@/components/layout/WhatsAppFloat";
 import ContactClickTracking from "@/components/analytics/ContactClickTracking";
+import WhatsAppPrefill from "@/components/analytics/WhatsAppPrefill";
 
 import { createClient } from "@/prismicio";
 import NextTopLoader from "nextjs-toploader";
@@ -74,6 +75,7 @@ const RootLayout = async ({ children }) => {
           <MobileContactBar />
           <WhatsAppFloat />
           <ContactClickTracking />
+          <WhatsAppPrefill />
           <ContactModalPopup />
           <FormSubmitRedirect />
         </StyledJsxRegistry>
