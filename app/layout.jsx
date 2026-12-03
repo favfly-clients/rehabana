@@ -23,6 +23,7 @@ import Footer from "@/components/layout/footer";
 import ContactModalPopup from "@/components/form/ContactModalPopup";
 import FormSubmitRedirect from "@/components/form/form-submit-redirect";
 import MobileContactBar from "@/components/layout/MobileContactBar";
+import GetInTouchButton from "@/components/layout/GetInTouchButton";
 import WhatsAppFloat from "@/components/layout/WhatsAppFloat";
 import ContactClickTracking from "@/components/analytics/ContactClickTracking";
 import WhatsAppPrefill from "@/components/analytics/WhatsAppPrefill";
@@ -74,6 +75,7 @@ const RootLayout = async ({ children }) => {
           <Footer data={doc.data} />
           <MobileContactBar />
           <WhatsAppFloat />
+          <GetInTouchButton />
           <ContactClickTracking />
           <WhatsAppPrefill />
           <ContactModalPopup />
