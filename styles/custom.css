@@ -3016,3 +3016,48 @@ a.cs_doctor_tile:hover img {
     padding-bottom: calc(52px + env(safe-area-inset-bottom));
   }
 }
+
+/* ==== Get in touch button (components/layout/GetInTouchButton.jsx) ==== */
+/* Bottom-left on desktop (WhatsApp owns bottom-right); on phones it sits just
+   above the mobile contact bar. Under the open mobile menu and contact modal. */
+.rc_get_in_touch_btn {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 990;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 100px;
+  background-color: var(--accent-color);
+  color: var(--white-color);
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(0, 0, 27, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rc_get_in_touch_btn:hover,
+.rc_get_in_touch_btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 27, 0.3);
+}
+
+@media (max-width: 767px) {
+  .rc_get_in_touch_btn {
+    left: auto;
+    right: 12px;
+    bottom: calc(52px + 12px + env(safe-area-inset-bottom));
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+}
+
+@media print {
+  .rc_get_in_touch_btn {
+    display: none !important;
+  }
+}
