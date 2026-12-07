@@ -7,8 +7,8 @@ import CardGrid from "@/components/conditions/card-grid";
  *
  * @param {{
  *   slice: { primary: { subheading?: string; heading?: object[]; description?: object[]; items?: { condition?: { id?: string } }[] } };
- *   context?: { conditionCards?: Record<string, object> };
- * }} props
+ *   context?: { conditionCards?: Record<string, object>; conditionsViewAllHref?: string };
+ * }} props - `conditionsViewAllHref` is set only by pages that want a View All button (the home page).
  */
 export const ConditionsSection = ({ slice, context }) => {
   const { primary } = slice;
@@ -16,5 +16,11 @@ export const ConditionsSection = ({ slice, context }) => {
     .map(({ condition }) => context?.conditionCards?.[condition?.id])
     .filter(Boolean);
 
-  return <CardGrid primary={primary} items={cards} />;
+  return (
+    <CardGrid
+      primary={primary}
+      items={cards}
+      viewAllHref={context?.conditionsViewAllHref}
+    />
+  );
 };

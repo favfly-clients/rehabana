@@ -44,6 +44,9 @@
             "services_section": {
               "type": "SharedSlice"
             },
+            "conditions_section": {
+              "type": "SharedSlice"
+            },
             "blogs_section": {
               "type": "SharedSlice"
             }

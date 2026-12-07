@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { PrismicNextImage } from "@prismicio/next";
-import { SectionHeading } from "@/components/ui";
+import { SectionHeading, ViewAllButton } from "@/components/ui";
 
 /**
  * Cards for the conditions on /conditions, or the topics on a condition page.
@@ -12,9 +12,10 @@ import { SectionHeading } from "@/components/ui";
  * @param {{
  *   primary?: { subheading?: string; heading?: object[]; description?: object[] };
  *   items: { title: string; summary?: string; href: string; image?: object }[];
- * }} props
+ *   viewAllHref?: string;
+ * }} props - `viewAllHref` adds a View All button under the cards, as on the Services section.
  */
-const CardGrid = ({ primary, items = [] }) => {
+const CardGrid = ({ primary, items = [], viewAllHref }) => {
   if (!items.length) return null;
 
   return (
@@ -28,6 +29,7 @@ const CardGrid = ({ primary, items = [] }) => {
             <Card key={item.href} item={item} />
           ))}
         </div>
+        {viewAllHref && <ViewAllButton href={viewAllHref} />}
       </div>
       <div className="cs_height_80 cs_height_lg_60" />
     </section>
