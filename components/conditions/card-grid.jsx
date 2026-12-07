@@ -13,9 +13,10 @@ import { SectionHeading, ViewAllButton } from "@/components/ui";
  *   primary?: { subheading?: string; heading?: object[]; description?: object[] };
  *   items: { title: string; summary?: string; href: string; image?: object }[];
  *   viewAllHref?: string;
- * }} props - `viewAllHref` adds a View All button under the cards, as on the Services section.
+ *   viewAllLink?: { url?: string };
+ * }} props - `viewAllHref` (a path) or `viewAllLink` (a Prismic link field) adds a View All button under the cards.
  */
-const CardGrid = ({ primary, items = [], viewAllHref }) => {
+const CardGrid = ({ primary, items = [], viewAllHref, viewAllLink }) => {
   if (!items.length) return null;
 
   return (
@@ -30,6 +31,9 @@ const CardGrid = ({ primary, items = [], viewAllHref }) => {
           ))}
         </div>
         {viewAllHref && <ViewAllButton href={viewAllHref} />}
+        {!viewAllHref && viewAllLink?.url && (
+          <ViewAllButton href={viewAllLink} prismic />
+        )}
       </div>
       <div className="cs_height_80 cs_height_lg_60" />
     </section>
