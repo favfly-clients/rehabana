@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { resolveRedirect } from "@/lib/redirects";
+import { redirectStatus, resolveRedirect } from "@/lib/redirects";
 
 // Set by @prismicio/next when an editor opens a preview. The cookie belongs to
 // the host the preview was opened on, so that host must not be moved.
@@ -7,8 +7,8 @@ const PRISMIC_PREVIEW_COOKIE = "io.prismic.preview";
 
 /**
  * Sends old URLs, trailing slashes and non-canonical hosts to their final
- * page in a single permanent redirect (308). `next.config.mjs` turns off
- * Next's own trailing-slash redirect so it can't add a hop in front of this.
+ * page in one permanent redirect. The December 404 rules use 301; other
+ * redirects retain 308. `next.config.mjs` disables a separate slash redirect.
  *
  * @param {import("next/server").NextRequest} request
  */
@@ -24,7 +24,7 @@ export function middleware(request) {
 
   if (!destination) return NextResponse.next();
 
-  return NextResponse.redirect(new URL(destination, request.url), 308);
+  return NextResponse.redirect(new URL(destination, request.url), redirectStatus(pathname));
 }
 
 export const config = {
