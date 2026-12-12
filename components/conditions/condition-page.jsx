@@ -15,6 +15,7 @@ import {
   generateMedicalConditionSchema,
   generateMedicalWebPageSchema,
 } from "@/lib/schema-data";
+import { withMedicalReview } from "@/lib/medical-review";
 
 const SITE_HOME = "https://rehabana.com";
 
@@ -37,12 +38,18 @@ const buildSchemas = ({ doc, chain, path }) => {
       { name: "Conditions", url: toAbsoluteUrl(CONDITIONS_BASE_PATH) },
       ...crumbs,
     ]),
-    generateMedicalWebPageSchema({
-      name: doc.data.meta_title || label,
-      description: doc.data.meta_description,
-      url,
-      aboutId: `${rootUrl}#condition`,
-    }),
+    // Reviewed pages also get author, reviewedBy and lastReviewed
+    // (lib/medical-review), merged into this one node.
+    withMedicalReview(
+      generateMedicalWebPageSchema({
+        name: doc.data.meta_title || label,
+        description: doc.data.meta_description,
+        url,
+        aboutId: `${rootUrl}#condition`,
+      }),
+      path,
+      doc,
+    ),
     isTopLevel &&
       generateMedicalConditionSchema({
         name: label,
