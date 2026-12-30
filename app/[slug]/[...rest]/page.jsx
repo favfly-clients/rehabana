@@ -20,7 +20,7 @@ const findEntry = (tree, { slug, rest }) =>
  */
 const NestedConditionPage = async ({ params }) => {
   const tree = await getConditionTree();
-  const entry = findEntry(tree, params);
+  const entry = findEntry(tree, await params);
   if (!entry) notFound();
 
   return <ConditionPage entry={entry} tree={tree} />;
@@ -37,7 +37,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }) {
-  const entry = findEntry(await getConditionTree(), params);
+  const entry = findEntry(await getConditionTree(), await params);
   return entry ? getConditionMetadata(entry) : {};
 }
 

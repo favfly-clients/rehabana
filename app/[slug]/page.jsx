@@ -17,12 +17,13 @@ import { getBlogAuthors } from "@/lib/blog-authors";
 const AUTHOR_FETCH_LINKS = ["author.name", "author.image", "author.designation"];
 
 const CustomPage = async ({ params }) => {
+  const { slug } = await params;
   const client = createClient();
 
   const [custom, blog, { results: blogs }, blogsSection] = await Promise.all([
-    client.getByUID("custom_page", params.slug).catch(() => null),
+    client.getByUID("custom_page", slug).catch(() => null),
     client
-      .getByUID("blog_post", params.slug, { fetchLinks: AUTHOR_FETCH_LINKS })
+      .getByUID("blog_post", slug, { fetchLinks: AUTHOR_FETCH_LINKS })
       .catch(() => null),
     client.getByType("blog_post", {
       orderings: {
@@ -43,7 +44,7 @@ const CustomPage = async ({ params }) => {
   if (custom) {
     // The former service pages live here as custom pages at the same URL;
     // they keep their service schema and the blogs section they always had.
-    const path = `/${params.slug}`;
+    const path = `/${slug}`;
     const isService = Boolean(findKnownService(path));
 
     return (
@@ -61,7 +62,7 @@ const CustomPage = async ({ params }) => {
     );
   }
 
-  const postUrl = `https://rehabana.com/${params.slug}`;
+  const postUrl = `https://rehabana.com/${slug}`;
   const blogTitle = asText(blog.data.title);
 
   const articleBreadcrumb = generateBreadcrumbSchema([
@@ -103,11 +104,12 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }) {
+  const { slug } = await params;
   const client = createClient();
 
   const [blog, custom] = await Promise.all([
-    client.getByUID("blog_post", params.slug).catch(() => null),
-    client.getByUID("custom_page", params.slug).catch(() => null),
+    client.getByUID("blog_post", slug).catch(() => null),
+    client.getByUID("custom_page", slug).catch(() => null),
   ]);
 
   if (blog === null && custom === null) {

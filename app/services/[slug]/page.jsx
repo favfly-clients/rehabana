@@ -10,10 +10,11 @@ import { buildServiceSchemas } from "@/lib/service-schema";
 const SERVICES_PATH = "/services";
 
 const ServicePage = async ({ params }) => {
+  const { slug } = await params;
   const client = createClient();
 
   const [service, { results: blogs }, blogsSection] = await Promise.all([
-    client.getByUID("service_page", params.slug).catch(() => null),
+    client.getByUID("service_page", slug).catch(() => null),
     client.getByType("blog_post", {
       orderings: {
         field: "my.blog_post.published_date",
@@ -29,7 +30,7 @@ const ServicePage = async ({ params }) => {
     notFound();
   }
 
-  const schemas = buildServiceSchemas(`${SERVICES_PATH}/${params.slug}`, service);
+  const schemas = buildServiceSchemas(`${SERVICES_PATH}/${slug}`, service);
 
   return (
     <>
@@ -52,9 +53,10 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }) {
+  const { slug } = await params;
   const client = createClient();
   const service = await client
-    .getByUID("service_page", params.slug)
+    .getByUID("service_page", slug)
     .catch(() => null);
 
   if (!service) {

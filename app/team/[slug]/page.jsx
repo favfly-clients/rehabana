@@ -79,7 +79,8 @@ const getDoctorBlogs = async (authorId) => {
 };
 
 const DoctorPage = async ({ params }) => {
-  const doctor = await getDoctorBySlug(params?.slug);
+  const { slug } = await params;
+  const doctor = await getDoctorBySlug(slug);
   if (!doctor) notFound();
 
   const blogs = await getDoctorBlogs(doctor.authorId);
@@ -108,7 +109,8 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }) {
-  const doctor = await getDoctorBySlug(params?.slug);
+  const { slug } = await params;
+  const doctor = await getDoctorBySlug(slug);
   if (!doctor) return {};
 
   const title = doctor.seo?.title || `${doctor.name} | Rehabana`;

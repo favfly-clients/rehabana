@@ -6,21 +6,20 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
     "slicemachine": "start-slicemachine"
   },
   "dependencies": {
-    "@next/third-parties": "^14.2.35",
-    "@prismicio/client": "^7.21.3",
-    "@prismicio/next": "^2.2.1",
-    "@prismicio/react": "^3.3.0",
+    "@next/third-parties": "^16.5.3",
+    "@prismicio/client": "^7.24.0",
+    "@prismicio/next": "^3.1.0",
+    "@prismicio/react": "^3.6.0",
     "@splidejs/react-splide": "^0.7.12",
     "date-fns": "^4.1.0",
     "fslightbox-react": "^2.0.2",
-    "next": "14.2.35",
+    "next": "^16.5.3",
     "nextjs-toploader": "^3.9.17",
-    "react": "^18",
-    "react-dom": "^18",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-icons": "^5.5.0",
     "react-share": "^5.2.2"
   },
@@ -36,5 +35,8 @@
     "safari >= 14",
     "ios_saf >= 14",
     "not dead"
-  ]
+  ],
+  "engines": {
+    "node": "24.x"
+  }
 }

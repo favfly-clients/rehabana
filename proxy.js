@@ -12,7 +12,7 @@ const PRISMIC_PREVIEW_COOKIE = "io.prismic.preview";
  *
  * @param {import("next/server").NextRequest} request
  */
-export function middleware(request) {
+export function proxy(request) {
   const { pathname, search } = request.nextUrl;
 
   const destination = resolveRedirect({

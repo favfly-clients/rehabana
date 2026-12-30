@@ -56,7 +56,7 @@ const uniqueById = (docs = []) => {
 
 const AuthorPage = async ({ params }) => {
   const client = createClient();
-  const uid = params?.uid || "";
+  const { uid } = await params;
 
   const author = await client.getByUID("author", uid).catch(() => null);
   if (!author) notFound();
@@ -194,7 +194,8 @@ const AuthorPage = async ({ params }) => {
 
 export async function generateMetadata({ params }) {
   const client = createClient();
-  const author = await client.getByUID("author", params?.uid || "").catch(() => null);
+  const { uid } = await params;
+  const author = await client.getByUID("author", uid).catch(() => null);
   if (!author) notFound();
 
   const { name, designation, bio, image } = author.data || {};

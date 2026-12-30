@@ -51,8 +51,9 @@ const buildSchemas = ({ doc, chain, path }) => {
  * any list of related assessments, comes from its Prismic slices.
  */
 const AssessmentPage = async ({ params }) => {
+  const { slug } = await params;
   const tree = await getAssessmentTree();
-  const entry = findByPath(tree, params.slug);
+  const entry = findByPath(tree, slug);
   if (!entry) notFound();
 
   const context = { assessmentCards: toCardsById(tree) };
@@ -75,7 +76,8 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }) {
-  const entry = findByPath(await getAssessmentTree(), params.slug);
+  const { slug } = await params;
+  const entry = findByPath(await getAssessmentTree(), slug);
   // === NOTE: === Seo builds the canonical from `url`; the tree path is used so
   // it matches the URL this page actually serves.
   return entry ? Seo({ ...entry.doc, url: entry.path }) : {};

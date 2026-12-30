@@ -28,7 +28,10 @@ import WhatsAppFloat from "@/components/layout/WhatsAppFloat";
 import ContactClickTracking from "@/components/analytics/ContactClickTracking";
 import WhatsAppPrefill from "@/components/analytics/WhatsAppPrefill";
 
-import { createClient } from "@/prismicio";
+import { draftMode } from "next/headers";
+import { PrismicPreview } from "@prismicio/next";
+import { PrismicEditorToolbar } from "@/components/layout/prismic-editor-toolbar";
+import { createClient, repositoryName } from "@/prismicio";
 import NextTopLoader from "nextjs-toploader";
 import { GoogleTagManager } from "@next/third-parties/google";
 import SchemaMarkup from "@/components/schema-markup";
@@ -54,7 +57,10 @@ export const metadata = {
 //  ==== define layout ====
 const RootLayout = async ({ children }) => {
   const client = createClient();
-  const doc = await client.getSingle("layout");
+  const [doc, { isEnabled: isPreview }] = await Promise.all([
+    client.getSingle("layout"),
+    draftMode(),
+  ]);
 
   return (
     <html lang="en">
@@ -81,6 +87,11 @@ const RootLayout = async ({ children }) => {
           <ContactModalPopup />
           <FormSubmitRedirect />
         </StyledJsxRegistry>
+        {isPreview && (
+          <PrismicEditorToolbar>
+            <PrismicPreview repositoryName={repositoryName} />
+          </PrismicEditorToolbar>
+        )}
       </body>
     </html>
   );
